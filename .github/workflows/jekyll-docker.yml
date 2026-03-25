@@ -1,0 +1,56 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV Information Centre</title>
+
+<style>
+body {font-family: Arial; text-align:center; background:#f4f4f4;}
+.box {background:white; padding:15px; margin:10px; border-radius:10px;}
+button {padding:10px; background:blue; color:white; border:none;}
+</style>
+
+</head>
+<body>
+
+<h2>AV Information Centre</h2>
+
+<div class="box">
+<input id="name" placeholder="Name"><br><br>
+<input id="mobile" placeholder="Mobile"><br><br>
+
+<select id="service">
+<option>Service चुनें</option>
+<option>Aadhaar</option>
+<option>PAN</option>
+<option>Form</option>
+</select><br><br>
+
+<button onclick="submitForm()">Submit & Pay</button>
+</div>
+
+<script>
+function submitForm(){
+let name=document.getElementById("name").value;
+let mobile=document.getElementById("mobile").value;
+let service=document.getElementById("service").value;
+
+if(name==""||mobile==""||service=="Service चुनें"){
+alert("Fill all details"); return;
+}
+
+let amount=100;
+let upi="upi://pay?pa=xyz123@yespop&pn=AV Info&am="+amount+"&cu=INR";
+
+window.location.href=upi;
+
+setTimeout(()=>{
+let msg="Name:"+name+" Mobile:"+mobile+" Service:"+service;
+window.open("https://wa.me/919262579654?text="+msg);
+},3000);
+}
+</script>
+
+</body>
+</html>
