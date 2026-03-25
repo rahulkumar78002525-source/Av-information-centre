@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AV Information Centre</title>
+
+<style>
+body {font-family: Arial; margin:0; background:#eef2f7;}
+header {background:linear-gradient(45deg,#007bff,#00c6ff);color:white;text-align:center;padding:15px;}
+
+.container {padding:15px;}
+input, select {width:100%;padding:10px;margin:5px 0;}
+button {padding:10px;background:#007bff;color:white;border:none;width:100%;}
+
+.service-box {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:10px;
+margin-top:10px;
+}
+.service {
+background:white;padding:10px;text-align:center;border-radius:8px;cursor:pointer;
+}
+.service:hover {background:#007bff;color:white;}
+
+.whatsapp {
+position:fixed;bottom:20px;right:20px;
+background:#25D366;color:white;padding:15px;border-radius:50%;
+}
+
+.hide {display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>AV Information Centre</h2>
+<p>Online Services</p>
+</header>
+
+<div class="container">
+
+<!-- REGISTER -->
+<div id="register">
+<h3>Register</h3>
+<input type="text" id="rname" placeholder="Name">
+<input type="password" id="rpass" placeholder="Password">
+<button onclick="register()">Register</button>
+<p onclick="showLogin()">Already account? Login</p>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="hide">
+<h3>Login</h3>
+<input type="text" id="lname" placeholder="Name">
+<input type="password" id="lpass" placeholder="Password">
+<button onclick="login()">Login</button>
+<p onclick="showRegister()">New user? Register</p>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hide">
+
+<h3>Services</h3>
+
+<div class="service-box">
+
+<div class="service" onclick="pay('Aadhaar',50)">Aadhaar ₹50</div>
+<div class="service" onclick="pay('PAN',100)">PAN ₹100</div>
+<div class="service" onclick="pay('Income',80)">Income ₹80</div>
+<div class="service" onclick="pay('Caste',80)">Caste ₹80</div>
+<div class="service" onclick="pay('Ration',100)">Ration ₹100</div>
+<div class="service" onclick="pay('Form',100)">Form ₹100</div>
+
+</div>
+
+<h3>Form</h3>
+<input id="fname" placeholder="Name">
+<input id="fmobile" placeholder="Mobile">
+<select id="fservice">
+<option>Service</option>
+<option>Aadhaar</option>
+<option>PAN</option>
+</select>
+
+<button onclick="sendForm()">Submit</button>
+
+</div>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/919262579654">💬</a>
+
+<script>
+
+// Register
+function register(){
+let name=document.getElementById("rname").value;
+let pass=document.getElementById("rpass").value;
+localStorage.setItem("user",name);
+localStorage.setItem("pass",pass);
+alert("Registered");
+showLogin();
+}
+
+// Login
+function login(){
+let name=document.getElementById("lname").value;
+let pass=document.getElementById("lpass").value;
+
+if(name==localStorage.getItem("user") && pass==localStorage.getItem("pass")){
+document.getElementById("login").classList.add("hide");
+document.getElementById("main").classList.remove("hide");
+}else{
+alert("Wrong Login");
+}
+}
+
+// Show toggle
+function showLogin(){
+document.getElementById("register").classList.add("hide");
+document.getElementById("login").classList.remove("hide");
+}
+function showRegister(){
+document.getElementById("login").classList.add("hide");
+document.getElementById("register").classList.remove("hide");
+}
+
+// Payment
+function pay(service,amount){
+let upi="upi://pay?pa=xyz123@yespop&pn=AV Info&am="+amount+"&cu=INR";
+window.location.href=upi;
+
+setTimeout(()=>{
+let msg="Payment done for "+service;
+window.open("https://wa.me/919262579654?text="+msg);
+},3000);
+}
+
+// Form
+function sendForm(){
+let name=document.getElementById("fname").value;
+let mobile=document.getElementById("fmobile").value;
+let service=document.getElementById("fservice").value;
+
+let msg="Name:"+name+" Mobile:"+mobile+" Service:"+service;
+window.open("https://wa.me/919262579654?text="+msg);
+}
+
+</script>
+
+</body>
+</html>
